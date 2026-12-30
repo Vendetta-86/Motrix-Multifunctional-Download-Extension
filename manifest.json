@@ -1,0 +1,62 @@
+{
+  "manifest_version": 3,
+  "name": "Motrix下载扩展",
+  "short_name": "Motrix下载",
+  "version": "0.1.0",
+  "description": "IDM 式下载接管：拦截浏览器下载交给 Motrix，并嗅探页面视频/音频、选择清晰度与格式后下载。",
+  "minimum_chrome_version": "120",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "downloads",
+    "contextMenus",
+    "webRequest",
+    "tabs",
+    "storage",
+    "notifications",
+    "cookies",
+    "nativeMessaging",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "Motrix下载扩展"
+  },
+  "commands": {
+    "grab_current_page": {
+      "suggested_key": { "default": "Alt+Shift+M" },
+      "description": "抓取当前页面媒体"
+    }
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "motrix-download-extension@example.local",
+      "strict_min_version": "142.0"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["src/content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}

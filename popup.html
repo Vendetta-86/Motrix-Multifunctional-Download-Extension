@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>Motrix下载扩展</title>
+<style>body{width:360px;font:14px/1.5 system-ui;margin:12px}button{cursor:pointer}input{width:100%;box-sizing:border-box;margin:4px 0}.item{border-top:1px solid #ddd;padding:8px 0}.badge{font-size:11px;background:#eef;padding:1px 6px;border-radius:8px}</style>
+</head>
+<body>
+<h2>Motrix下载扩展</h2>
+<p id="status">检查连接…</p>
+<p style="font-size:12px;color:#666">Motrix 2 通过浏览器桥配对。连接后，画质查询与下载任务均提交给 Motrix；旧版 aria2 RPC 可在设置中单独配置。</p>
+<button id="pairMotrix">连接 / 配对 Motrix</button>
+<div id="pairingCodeBox" hidden style="margin:8px 0;padding:8px;border:1px solid #aaa">
+  <div id="pairingCodeHint">请查看 Motrix 中显示的配对码</div>
+  <input id="pairingCode" inputmode="text" autocomplete="one-time-code" maxlength="32" placeholder="输入 Motrix 显示的 8 位配对码">
+  <button id="submitPairingCode">确认配对</button>
+</div>
+<label><input type="checkbox" id="enabled"> 启用下载接管</label>
+<label>最小文件大小（KB，0=不限）<input type="number" id="minSizeKB" min="0"></label>
+<label>RPC 地址（旧版 aria2）<input type="text" id="rpcEndpoint" placeholder="http://127.0.0.1:16800/jsonrpc"></label>
+<label>WebSocket 地址（旧版 aria2）<input type="text" id="wsUrl" placeholder="ws://127.0.0.1:16800/jsonrpc"></label>
+<label>RPC 密钥（仅旧版 aria2）<input type="password" id="rpcSecret"></label>
+<button id="save">保存设置</button>
+<button id="testConn">测试连接</button>
+<h3>手动添加</h3>
+<input type="text" id="manualUrl" placeholder="https://… 或 magnet:?…">
+<button id="manualAdd">发送到 Motrix</button>
+<h3>本页媒体 <span id="count" class="badge">0</span></h3>
+<div id="media"></div>
+<script type="module" src="src/popup.js"></script>
+</body>
+</html>
